@@ -1,0 +1,82 @@
+{
+  "id": "./",
+  "name": "反应之间 RE:ACT — 微观化学实验室",
+  "short_name": "反应之间",
+  "description": "把化学方程式变成可以亲手操作的微观现场：六场反应动画、实时合成声景、生活线索与原子守恒账本。",
+  "lang": "zh-CN",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "theme_color": "#112b25",
+  "background_color": "#f2efe4",
+  "categories": ["education", "kids", "science"],
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "assets/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "assets/screenshots/desktop.png",
+      "sizes": "1440x1000",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "反应之间的桌面端微观化学实验室"
+    },
+    {
+      "src": "assets/screenshots/mobile.png",
+      "sizes": "390x844",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "手机上的反应现场与实验档案"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "厨房里的微型火山",
+      "short_name": "小苏打 + 白醋",
+      "description": "重看小苏打与白醋的微观反应",
+      "url": "./?r=baking",
+      "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "伤口上的小气泡",
+      "short_name": "过氧化氢分解",
+      "description": "看二氧化锰催化过氧化氢分解",
+      "url": "./?r=peroxide",
+      "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "水，也能变成燃料",
+      "short_name": "电解水",
+      "description": "看通电后水分子拆成氢气和氧气",
+      "url": "./?r=electrolysis",
+      "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "react-between-chemistry-lab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "反应之间 RE:ACT — 可交互的微观化学实验室 PWA",
+  "scripts": {
+    "start": "node tools/serve.mjs",
+    "test": "node tools/test.mjs"
+  },
+  "devDependencies": {
+    "axe-core": "^4.14.1",
+    "playwright-core": "^1.55.0"
+  }
+}

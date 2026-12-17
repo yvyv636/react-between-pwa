@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#173e33"/>
+      <stop offset="1" stop-color="#091d18"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".26" cy=".77" r=".66">
+      <stop offset="0" stop-color="#769b3a" stop-opacity=".75"/>
+      <stop offset="1" stop-color="#769b3a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="lime" cx=".33" cy=".28" r=".8">
+      <stop offset="0" stop-color="#f4ffa7"/>
+      <stop offset=".45" stop-color="#d7ff52"/>
+      <stop offset="1" stop-color="#8cab2f"/>
+    </radialGradient>
+    <radialGradient id="coral" cx=".33" cy=".28" r=".8">
+      <stop offset="0" stop-color="#ffbe9e"/>
+      <stop offset=".5" stop-color="#ff795e"/>
+      <stop offset="1" stop-color="#b8392d"/>
+    </radialGradient>
+    <radialGradient id="ivory" cx=".33" cy=".28" r=".8">
+      <stop offset="0" stop-color="#fffdf3"/>
+      <stop offset=".55" stop-color="#efeada"/>
+      <stop offset="1" stop-color="#b7b4a6"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <rect width="512" height="512" rx="112" fill="url(#glow)"/>
+  <ellipse cx="256" cy="250" rx="205" ry="88" transform="rotate(-32 256 250)" fill="none" stroke="#d7ff52" stroke-width="13" opacity=".78"/>
+  <circle cx="73" cy="301" r="10" fill="#d7ff52"/>
+  <circle cx="423" cy="173" r="10" fill="#d7ff52"/>
+  <path d="M217 276 348 184" stroke="#f8f4e8" stroke-width="24" stroke-linecap="round"/>
+  <path d="M348 184 381 353" stroke="#f8f4e8" stroke-width="19" stroke-linecap="round"/>
+  <circle cx="381" cy="353" r="46" fill="url(#ivory)"/>
+  <circle cx="348" cy="184" r="68" fill="url(#coral)"/>
+  <circle cx="217" cy="276" r="96" fill="url(#lime)"/>
+  <ellipse cx="184" cy="242" rx="43" ry="23" transform="rotate(-28 184 242)" fill="#fff" opacity=".22"/>
+  <ellipse cx="323" cy="161" rx="28" ry="15" transform="rotate(-28 323 161)" fill="#fff" opacity=".25"/>
+  <path d="M138 116l11 25 25 11-25 11-11 25-11-25-25-11 25-11z" fill="#f8f4e8"/>
+</svg>

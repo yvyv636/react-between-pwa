@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>反应之间 RE:ACT — 把化学方程式变成微观现场</title>
+  <meta name="description" content="反应之间 RE:ACT 是一个可安装的交互式化学实验室：用六场生动的微观动画，看懂化学方程式、原子守恒与生活里的化学。支持离线使用与实时合成音效。">
+  <meta name="theme-color" content="#112b25">
+  <meta name="color-scheme" content="light">
+  <meta name="application-name" content="反应之间">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="反应之间">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/icon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/noto-sans-sc.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/noto-serif-sc.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css?v=1.0.0">
+</head>
+<body>
+  <a class="skip-link" href="#lab">直接进入反应现场</a>
+
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a class="brand" href="#top" title="回到首页">
+        <svg class="brand-mark" viewBox="0 0 46 46" aria-hidden="true" focusable="false">
+          <rect x="1" y="1" width="44" height="44" rx="14" fill="#132b25"/>
+          <ellipse cx="23" cy="23" rx="17" ry="8" fill="none" stroke="#d7ff52" stroke-width="1.3" transform="rotate(-33 23 23)" opacity=".78"/>
+          <path d="M14.5 28 L26 15.5" stroke="#f7f3e8" stroke-width="3.4" stroke-linecap="round"/>
+          <circle cx="13.5" cy="29" r="7.2" fill="#d7ff52"/>
+          <circle cx="29.5" cy="14.5" r="5.1" fill="#ff7b62"/>
+          <circle cx="32" cy="31.5" r="3.3" fill="#f7f3e8"/>
+          <path d="M29.5 14.5 L32 31.5" stroke="#f7f3e8" stroke-width="2" opacity=".72"/>
+          <path d="M10.2 27.2 A3.8 3.8 0 0 1 14.2 24" fill="none" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round" opacity=".55"/>
+        </svg>
+        <span class="brand-text"><strong>反应之间</strong><small>RE:ACT LAB</small></span>
+      </a>
+
+      <nav class="main-nav" aria-label="主导航">
+        <a class="nav-link is-active" href="#lab">反应现场</a>
+        <a class="nav-link" href="#life">生活线索</a>
+        <button class="nav-link nav-button" id="navJournal" type="button" data-open-journal>实验手账 <span class="nav-count" data-progress-count>0/6</span></button>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-control sound-toggle" id="soundToggle" type="button" aria-pressed="true" title="开关声效">
+          <span class="sound-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.2L12 5.6v12.8l-4.8-3.9H4z"/><path class="sound-wave" d="M15.5 9a4.2 4.2 0 0 1 0 6"/><path class="sound-wave" d="M18.2 6.4a8 8 0 0 1 0 11.2"/></svg>
+          </span>
+          <span class="sound-label">声效 <b id="soundState">开</b></span>
+          <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="sr-only">声效开关</span>
+        </button>
+        <button class="icon-control journal-trigger" id="journalTrigger" type="button" data-open-journal><span class="sr-only">打开</span>
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="3"/><path d="M9 3.5v17M12 8.5h4M12 12h4M12 15.5h2.5"/></svg>
+          <span class="journal-label">手账</span>
+          <span class="count-badge" id="journalBadge">0/6</span>
+        </button>
+        <button class="install-button" id="installButton" type="button">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v11M8 10.5l4 4 4-4M5 17.5v1.2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-1.2"/></svg>
+          <span class="install-label">安装 App</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero container" aria-labelledby="heroTitle">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true">✳</span> 可交互化学实验室 <span class="eyebrow-en">INTERACTIVE CHEMISTRY · VOL. 01</span></p>
+        <h1 id="heroTitle">化学，<br class="hero-break"><span class="hero-em">正在发生<svg class="scribble" viewBox="0 0 320 22" preserveAspectRatio="none" aria-hidden="true"><path d="M4 13 C 40 2, 72 17, 112 8 S 183 2 224 11 S 284 15 315 5" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></svg></span><span class="hero-dot">。</span></h1>
+        <p class="hero-lead">选一场反应，亲手点燃、混合或通电。看原子断开旧搭档、找到新搭档——课本上的公式，就这样活了。</p>
+        <div class="hero-stats">
+          <div class="hero-stat"><strong>06</strong><span>场可操作的<br>微观实验</span></div>
+          <div class="hero-stat"><strong>00</strong><span>个凭空消失的<br>原子</span></div>
+          <div class="hero-tag"><span class="pulse-dot" aria-hidden="true"></span> 无需登录 · 离线可用</div>
+        </div>
+      </div>
+
+      <aside class="hero-note" aria-label="观察守则">
+        <span class="hero-note-tape" aria-hidden="true"></span>
+        <div class="hero-note-head"><span>观察守则</span><span>NOTE · 01</span></div>
+        <blockquote>“原子不会凭空出现，<br>也不会凭空消失。”</blockquote>
+        <p>它们只是在旧键断裂、新键形成时，换了个搭档。</p>
+        <div class="hero-note-foot">
+          <span>—— 质量守恒定律</span>
+          <svg class="note-molecule" viewBox="0 0 114 54" aria-hidden="true" focusable="false">
+            <path d="M22 29 L48 15 M48 15 L77 29 M48 15 L51 43 M77 29 L98 17" fill="none" stroke="#18332c" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="1 6"/>
+            <circle cx="20" cy="30" r="12" fill="#d7ff52" stroke="#18332c" stroke-width="2"/>
+            <text x="20" y="34" text-anchor="middle" font-size="11" font-weight="700" fill="#18332c">O</text>
+            <circle cx="48" cy="15" r="11" fill="#ff7b62" stroke="#18332c" stroke-width="2"/>
+            <text x="48" y="19" text-anchor="middle" font-size="11" font-weight="700" fill="#18332c">C</text>
+            <circle cx="77" cy="29" r="12" fill="#f8f4e7" stroke="#18332c" stroke-width="2"/>
+            <text x="77" y="33" text-anchor="middle" font-size="11" font-weight="700" fill="#18332c">H</text>
+            <circle cx="52" cy="43" r="5" fill="#f8f4e7" stroke="#18332c" stroke-width="1.6"/>
+            <circle cx="99" cy="17" r="5" fill="#f8f4e7" stroke="#18332c" stroke-width="1.6"/>
+          </svg>
+        </div>
+      </aside>
+    </section>
+
+    <section class="selector container" id="reactions" aria-label="选择反应">
+      <div class="section-head selector-head">
+        <div>
+          <span class="eyebrow-simple">01 / 选择反应</span>
+          <h2>今天，想让哪群原子动起来？</h2>
+        </div>
+        <p class="section-hint"><span class="keys"><kbd>←</kbd><kbd>→</kbd></span> 切换实验 <span class="dot-sep">·</span> <span class="mobile-hint">左右滑动卡片选择</span><span class="desktop-hint">也可以直接点卡片</span></p>
+      </div>
+      <div class="reaction-deck" id="reactionDeck" role="group" aria-label="六场化学实验"></div>
+    </section>
+
+    <section class="lab container" id="lab" aria-label="反应现场">
+      <div class="lab-grid">
+        <div class="stage" id="stage" data-phase="idle">
+          <div class="stage-head">
+            <div class="stage-title-wrap">
+              <div class="stage-kicker"><span class="live-indicator" aria-hidden="true"><i></i></span> 反应现场 <span class="stage-index" id="stageIndex">01 / 06</span></div>
+              <h2 id="stageTitle">厨房里的微型火山</h2>
+            </div>
+            <div class="stage-state" id="stageState"><span class="state-dot" aria-hidden="true"></span><span id="stageStateText">等待开始</span></div>
+          </div>
+
+          <div class="canvas-wrap" id="canvasWrap">
+            <canvas id="reactionCanvas" role="img" aria-label="小苏打与白醋反应的微观动画：原子重排，生成醋酸钠、水和二氧化碳"></canvas>
+          </div>
+
+          <div class="stage-controls">
+            <div class="control-row">
+              <div class="primary-group">
+                <button class="primary-btn" id="primaryBtn" type="button">
+                  <span class="primary-glyph" aria-hidden="true">
+                    <svg class="glyph-play" viewBox="0 0 20 20" width="17" height="17"><path d="M6 3.5l10 6.5-10 6.5z" fill="currentColor"/></svg>
+                    <svg class="glyph-replay" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15.8 8.2A6.3 6.3 0 1 0 16 12"/><path d="M16 3.5v4.8h-4.8"/></svg>
+                    <span class="glyph-spinner"></span>
+                  </span>
+                  <span id="primaryLabel">倒入白醋</span>
+                  <span class="primary-arrow" aria-hidden="true">→</span>
+                </button>
+                <button class="bonus-btn" id="bonusBtn" type="button" hidden>
+                  <span class="bonus-glyph" aria-hidden="true">✦</span><span id="bonusLabel">通入石灰水</span>
+                </button>
+              </div>
+              <div class="tool-group">
+                <button class="tool-btn" id="speedBtn" type="button" aria-pressed="false" title="切换慢镜头">
+                  <span class="tool-speed">0.5×</span><span class="tool-label">慢镜头</span>
+                </button>
+                <button class="tool-btn icon-only" id="resetBtn" type="button" aria-label="重置当前实验" title="重置当前实验">
+                  <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.8 8.2A6.3 6.3 0 1 0 16 12"/><path d="M16 3.5v4.8h-4.8"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="stage-meta">
+              <div class="legend-wrap">
+                <span class="legend-label">聚焦原子 <span>点击高亮</span></span>
+                <div class="element-legend" id="elementLegend" role="group" aria-label="点击元素以高亮"></div>
+              </div>
+              <div class="progress-wrap">
+                <div class="progress-meta"><span id="progressLabel">准备就绪 · 点击按钮开始</span><b id="progressPct">0%</b></div>
+                <div class="progress-track" role="progressbar" aria-label="反应进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressTrack"><i id="progressFill"></i></div>
+                <div class="progress-steps" aria-hidden="true"><span>旧键断裂</span><span>原子重排</span><span>新键形成</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="dossier" id="dossier" aria-label="实验档案">
+          <div class="dossier-top">
+            <div>
+              <div class="dossier-kicker">实验档案 <span>FIELD NOTES</span></div>
+              <div class="dossier-tags" id="dossierTags"></div>
+            </div>
+            <div class="dossier-stamp" id="dossierStamp" aria-label="尚未观察"><span>待观察</span><small>NOT YET</small></div>
+          </div>
+
+          <h2 class="dossier-title" id="dossierTitle">小苏打 + 白醋</h2>
+          <p class="dossier-lead" id="dossierLead"></p>
+
+          <div class="equation-box">
+            <div class="equation-label"><span>化学方程式</span><span>BALANCED EQUATION</span></div>
+            <div class="equation-main" id="equationMain" aria-label="化学方程式"></div>
+            <div class="equation-foot"><span id="equationFoot"></span><span id="equationAtoms"></span></div>
+          </div>
+
+          <div class="note-block">
+            <div class="note-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/></svg>
+            </div>
+            <div><h3>眼睛会看到</h3><p id="observationText"></p></div>
+          </div>
+
+          <div class="daily-card">
+            <div class="daily-art" id="dailyArt" aria-hidden="true"></div>
+            <div class="daily-copy">
+              <div class="mini-kicker">生活线索 <span>DAILY LINK</span></div>
+              <h3 id="lifeTitle"></h3>
+              <p id="lifeText"></p>
+            </div>
+          </div>
+
+          <div class="note-block">
+            <div class="note-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.1"/><ellipse cx="12" cy="12" rx="9.4" ry="4.1" transform="rotate(30 12 12)"/><ellipse cx="12" cy="12" rx="9.4" ry="4.1" transform="rotate(-30 12 12)"/></svg>
+            </div>
+            <div><h3>为什么会这样</h3><p id="whyText"></p></div>
+          </div>
+
+          <div class="rigor-box">
+            <div class="rigor-head"><span>严谨一点</span><span>GOOD SCIENCE</span></div>
+            <p id="rigorText"></p>
+          </div>
+
+          <div class="ledger">
+            <div class="ledger-head">
+              <div><h3>原子账本</h3><span>CONSERVATION CHECK</span></div>
+              <span class="ledger-seal">守恒 <i>✓</i></span>
+            </div>
+            <div class="ledger-grid" id="ledgerGrid"></div>
+            <p class="ledger-note">反应前后，每种原子的数目既没有增加，也没有减少。</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="life container" id="life" aria-labelledby="life-title">
+      <div class="section-head life-head">
+        <div>
+          <span class="eyebrow-simple">02 / 生活线索</span>
+          <h2 id="life-title">反应，就在手边<span class="accent-dot">。</span></h2>
+        </div>
+        <p>从厨房到急救箱，从灶台到氢能——同一套原子，换着方式参与日常。点一张卡片，回到它的微观现场。</p>
+      </div>
+
+      <div class="life-grid">
+        <a class="life-card life-kitchen" href="?r=baking#lab" data-goto="baking">
+          <div class="life-copy">
+            <div class="life-top"><span class="life-index">LIFE 01</span><span class="life-chip">厨房 · 小苏打 + 白醋</span></div>
+            <h3>厨房里的<br>微型火山</h3>
+            <p>汽水里的气泡、蒸馒头的蓬松，都来自这场“酸碱相遇”。</p>
+            <span class="life-cta">重看这个反应 <i aria-hidden="true">↗</i></span>
+          </div>
+          <div class="life-art" aria-hidden="true">
+            <svg viewBox="0 0 320 278" focusable="false">
+              <circle cx="212" cy="158" r="112" fill="rgba(255,255,255,.25)"/>
+              <circle cx="52" cy="50" r="15" fill="none" stroke="#17362e" stroke-width="2" stroke-dasharray="3 6" opacity=".5"/>
+              <path d="M25 92c10-12 24-9 26 0M27 78c7-8 16-6 18 1" fill="none" stroke="#17362e" stroke-width="2" stroke-linecap="round" opacity=".38"/>
+              <g class="svg-bob">
+                <circle cx="297" cy="52" r="25" fill="#f8f4e7" stroke="#17362e" stroke-width="2.5"/>
+                <text x="297" y="56" text-anchor="middle" font-family="DM Mono, monospace" font-size="11" font-weight="500" fill="#17362e">CO₂</text>
+              </g>
+              <!-- 白醋瓶 -->
+              <g>
+                <rect x="55" y="97" width="27" height="20" rx="5" fill="#17362e"/>
+                <rect x="62" y="112" width="13" height="30" rx="4" fill="#294c40"/>
+                <rect x="34" y="134" width="69" height="110" rx="19" fill="#294c40" stroke="#17362e" stroke-width="3"/>
+                <rect x="42" y="171" width="53" height="55" rx="7" fill="#fff7e5" stroke="#17362e" stroke-width="2"/>
+                <text x="68.5" y="194" text-anchor="middle" font-size="17" font-weight="700" fill="#17362e">白醋</text>
+                <text x="68.5" y="211" text-anchor="middle" font-family="DM Mono, monospace" font-size="7" letter-spacing="1.5" fill="#52665d">RICE VINEGAR</text>
+                <path d="M47 147v72" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".18"/>
+              </g>
+              <!-- 小苏打纸盒 -->
+              <g transform="rotate(-6 130 219)">
+                <rect x="103" y="191" width="52" height="61" rx="5" fill="#fffbef" stroke="#17362e" stroke-width="2.6"/>
+                <path d="M104 208h50" stroke="#ffc857" stroke-width="8"/>
+                <text x="129" y="228" text-anchor="middle" font-size="10.5" font-weight="700" fill="#17362e">小苏打</text>
+                <text x="129" y="242" text-anchor="middle" font-family="DM Mono, monospace" font-size="6.5" fill="#52665d">NaHCO₃</text>
+              </g>
+              <!-- 玻璃杯与泡沫 -->
+              <path d="M178 149 L186 253 Q188 264 202 264 L288 264 Q303 264 305 253 L313 149" fill="rgba(255,255,255,.32)" stroke="#17362e" stroke-width="3" stroke-linejoin="round"/>
+              <path d="M185 199 Q218 187 247 199 T310 195 L303 254 Q302 261 289 261 L203 261 Q190 261 188 253 Z" fill="#ffe7a4"/>
+              <path d="M185 199 Q218 187 247 199 T310 195" fill="none" stroke="#fff7e1" stroke-width="4" stroke-linecap="round"/>
+              <g fill="#fff8e4" stroke="#17362e" stroke-width="2.5">
+                <circle cx="189" cy="189" r="20"/>
+                <circle cx="220" cy="170" r="30"/>
+                <circle cx="254" cy="157" r="28"/>
+                <circle cx="286" cy="174" r="25"/>
+                <circle cx="307" cy="192" r="13"/>
+                <circle cx="168" cy="170" r="12"/>
+              </g>
+              <g fill="none" stroke="#17362e" stroke-width="1.7" opacity=".45">
+                <circle cx="214" cy="166" r="8"/><circle cx="253" cy="148" r="10"/><circle cx="278" cy="172" r="7"/><circle cx="185" cy="187" r="5.5"/>
+              </g>
+              <g class="bubble-float">
+                <circle cx="233" cy="110" r="9" fill="rgba(255,250,235,.78)" stroke="#17362e" stroke-width="2"/>
+                <circle cx="264" cy="90" r="5.5" fill="rgba(255,250,235,.78)" stroke="#17362e" stroke-width="1.8"/>
+              </g>
+              <g class="bubble-float bubble-delay">
+                <circle cx="212" cy="77" r="4.5" fill="rgba(255,250,235,.78)" stroke="#17362e" stroke-width="1.8"/>
+                <circle cx="278" cy="118" r="4" fill="#d7ff52" stroke="#17362e" stroke-width="1.6"/>
+              </g>
+              <path d="M195 159 L199 242" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".42"/>
+            </svg>
+          </div>
+        </a>
+
+        <a class="life-card life-peroxide" href="?r=peroxide#lab" data-goto="peroxide">
+          <div class="life-copy">
+            <div class="life-top"><span class="life-index">LIFE 02</span><span class="life-chip">急救箱 · H₂O₂</span></div>
+            <h3>伤口上，<br>为什么冒泡？</h3>
+            <p>3% 医用双氧水遇到伤口，氧气小泡“咕嘟咕嘟”冒出来。</p>
+            <span class="life-cta">重看这个反应 <i aria-hidden="true">↗</i></span>
+          </div>
+          <div class="life-art" aria-hidden="true">
+            <svg viewBox="0 0 220 244" focusable="false">
+              <circle cx="127" cy="124" r="92" fill="rgba(255,255,255,.34)"/>
+              <path d="M28 208c9-9 19-9 28 0s19 9 28 0" fill="none" stroke="#1d524a" stroke-width="2" stroke-linecap="round" opacity=".35"/>
+              <!-- 瓶子 -->
+              <rect x="90" y="45" width="67" height="32" rx="9" fill="#fbf7ea" stroke="#14352d" stroke-width="3"/>
+              <path d="M99 62h49M99 69h37" stroke="#14352d" stroke-width="1.5" stroke-linecap="round" opacity=".35"/>
+              <rect x="91" y="75" width="65" height="29" rx="8" fill="#6f432c" stroke="#14352d" stroke-width="3"/>
+              <rect x="64" y="98" width="119" height="117" rx="29" fill="#8f5c37" stroke="#14352d" stroke-width="3.2"/>
+              <path d="M76 118v72" stroke="#ffd9b0" stroke-width="4.5" stroke-linecap="round" opacity=".23"/>
+              <rect x="80" y="123" width="87" height="69" rx="11" fill="#f3fbf5" stroke="#14352d" stroke-width="2.5"/>
+              <path d="M94 142h18M103 133v18" stroke="#ff7159" stroke-width="6" stroke-linecap="round"/>
+              <text x="144" y="146" text-anchor="middle" font-family="DM Mono, monospace" font-size="14" font-weight="500" fill="#14352d">H₂O₂</text>
+              <text x="144" y="158" text-anchor="middle" font-family="DM Mono, monospace" font-size="7" fill="#536a61">HYDROGEN</text>
+              <text x="144" y="168" text-anchor="middle" font-family="DM Mono, monospace" font-size="7" fill="#536a61">PEROXIDE 3%</text>
+              <text x="123" y="180" text-anchor="middle" font-size="9" font-weight="600" fill="#14352d">医用双氧水 · 外用</text>
+              <!-- 气泡 -->
+              <g fill="none" stroke="#1e756c" stroke-width="2.4">
+                <circle class="bubble-float" cx="45" cy="146" r="12"/><circle class="bubble-float bubble-delay" cx="36" cy="97" r="7"/><circle class="bubble-float bubble-slow" cx="57" cy="67" r="5"/>
+                <circle class="bubble-float bubble-delay" cx="195" cy="151" r="10"/><circle class="bubble-float bubble-slow" cx="185" cy="100" r="6"/><circle class="bubble-float" cx="201" cy="55" r="4.5"/>
+              </g>
+              <g fill="#f7fbf7" stroke="#1e756c" stroke-width="2">
+                <circle cx="44" cy="175" r="7"/><circle cx="176" cy="70" r="5"/><circle cx="186" cy="187" r="6"/>
+              </g>
+              <path d="M59 202c7-6 13-6 20 0" fill="none" stroke="#1e756c" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </a>
+
+        <a class="life-card life-energy" href="?r=electrolysis#lab" data-goto="electrolysis">
+          <div class="life-copy">
+            <div class="life-top"><span class="life-index">LIFE 03</span><span class="life-chip">新能源 · 电解水</span></div>
+            <h3>水，也能<br>变成燃料。</h3>
+            <p>风电与光伏的电，把水拆成氢气；氢气燃烧，又只留下水。</p>
+            <span class="life-cta">重看这个反应 <i aria-hidden="true">↗</i></span>
+          </div>
+          <div class="life-art" aria-hidden="true">
+            <svg viewBox="0 0 210 260" focusable="false">
+              <circle cx="105" cy="140" r="96" fill="none" stroke="rgba(127,230,209,.22)" stroke-width="1.5" stroke-dasharray="2 7"/>
+              <!-- 风与太阳 -->
+              <g fill="none" stroke="#cdf36a" stroke-width="2.2" stroke-linecap="round">
+                <path d="M24 32c16-10 32-2 30 8s-21 9-26 4"/><path d="M30 47c13-3 23 2 21 9"/>
+                <path d="M17 61c9-3 17 0 18 5"/>
+              </g>
+              <g transform="translate(162 43)">
+                <circle r="12" fill="#ffc857"/>
+                <g stroke="#ffc857" stroke-width="2.4" stroke-linecap="round"><path d="M0-20v5M0 15v5M-20 0h5M15 0h5M-14-14l4 4M10 10l4 4M-14 14l4-4M10-10l4 4"/></g>
+              </g>
+              <!-- 水滴电解槽 -->
+              <path d="M107 73 C85 109 58 137 58 172 A49 49 0 0 0 156 172 C156 137 130 108 107 73Z" fill="rgba(127,230,209,.09)" stroke="#7fe6d1" stroke-width="3" stroke-linejoin="round"/>
+              <path d="M68 175h78" stroke="rgba(127,230,209,.22)" stroke-width="1.5" stroke-dasharray="2 6"/>
+              <rect x="80" y="127" width="8" height="65" rx="4" fill="#cdf36a"/>
+              <rect x="126" y="127" width="8" height="65" rx="4" fill="#7fe6d1"/>
+              <path d="M84 194v14q0 8 10 8h26q10 0 10-8v-15" fill="none" stroke="rgba(248,244,232,.48)" stroke-width="2.1" stroke-linecap="round"/>
+              <circle cx="108" cy="216" r="5" fill="#f8f4e7"/>
+              <path d="M105 214l5 2-5 3z" fill="#14352d"/>
+              <g fill="none" stroke="#b9fff3" stroke-width="2.2">
+                <circle class="bubble-float" cx="76" cy="166" r="7"/><circle class="bubble-float bubble-delay" cx="94" cy="149" r="5"/><circle class="bubble-float bubble-slow" cx="70" cy="135" r="4"/>
+                <circle class="bubble-float bubble-delay" cx="138" cy="170" r="6"/><circle class="bubble-float" cx="143" cy="139" r="4.5"/><circle class="bubble-float bubble-slow" cx="122" cy="168" r="3.2"/>
+              </g>
+              <g font-family="DM Mono, monospace" font-size="10" font-weight="500">
+                <rect x="32" y="122" width="38" height="23" rx="11.5" fill="#cdf36a"/>
+                <text x="51" y="137.5" text-anchor="middle" fill="#112b25">H₂</text>
+                <rect x="150" y="120" width="37" height="23" rx="11.5" fill="#7fe6d1"/>
+                <text x="168.5" y="135.5" text-anchor="middle" fill="#112b25">O₂</text>
+              </g>
+              <path d="M60 111l-10 14h9l-5 13 15-18h-9l5-9z" fill="#f8f4e7" stroke="#cdf36a" stroke-width="1.6" stroke-linejoin="round"/>
+              <text x="105" y="248" text-anchor="middle" font-family="DM Mono, monospace" font-size="8.5" letter-spacing="1.5" fill="rgba(248,244,232,.5)">H₂ : O₂ = 2 : 1</text>
+            </svg>
+          </div>
+        </a>
+
+        <a class="life-card life-methane" href="?r=methane#lab" data-goto="methane">
+          <div class="life-copy">
+            <div class="life-top"><span class="life-index">LIFE 04</span><span class="life-chip">燃气灶 · 甲烷</span></div>
+            <h3>一口锅的<br>蓝色火焰</h3>
+            <p>天然气安静燃烧，把化学能变成一锅汤的热量。蓝火，通常意味着供氧充足。</p>
+            <span class="life-cta">重看这个反应 <i aria-hidden="true">↗</i></span>
+          </div>
+          <div class="life-art" aria-hidden="true">
+            <svg viewBox="0 0 250 260" focusable="false">
+              <circle cx="132" cy="144" r="111" fill="rgba(255,255,255,.16)"/>
+              <!-- 锅与蒸汽 -->
+              <g fill="none" stroke="#fff8e9" stroke-width="3.4" stroke-linecap="round" opacity=".82">
+                <path class="steam-rise" d="M101 78c-9-10 8-16 1-27s6-15 1-23"/>
+                <path class="steam-rise steam-delay" d="M131 75c-10-9 7-17 0-26s7-15 1-23"/>
+                <path class="steam-rise steam-slow" d="M161 79c-8-10 8-15 2-25s5-13 0-20"/>
+              </g>
+              <path d="M78 108 Q133 92 188 108" fill="none" stroke="#17342e" stroke-width="5" stroke-linecap="round"/>
+              <rect x="69" y="116" width="128" height="58" rx="15" fill="#fff6e3" stroke="#17342e" stroke-width="3.2"/>
+              <rect x="50" y="121" width="26" height="16" rx="8" fill="#17342e"/>
+              <rect x="190" y="121" width="26" height="16" rx="8" fill="#17342e"/>
+              <path d="M119 100c0-8 28-8 28 0v5h-28z" fill="#17342e"/>
+              <text x="133" y="152" text-anchor="middle" font-family="DM Mono, monospace" font-size="16" font-weight="500" fill="#17342e">CH₄ + O₂</text>
+              <!-- 火焰 -->
+              <g class="flame-group">
+                <path class="flame-flick" d="M89 209c-12-15 1-25 7-39 3 12 13 18 11 31-1 9-11 15-18 8z" fill="#3778ff"/>
+                <path class="flame-flick flame-delay" d="M125 211c-15-18 0-30 8-47 5 16 18 24 15 38-2 12-16 19-23 9z" fill="#3778ff"/>
+                <path class="flame-flick flame-slow" d="M162 210c-13-15 0-26 7-41 4 13 15 20 12 33-2 10-12 16-19 8z" fill="#3778ff"/>
+                <path class="flame-flick flame-delay" d="M104 207c-7-9 2-14 4-24 3 9 9 11 7 19-1 6-7 9-11 5z" fill="#b8edff"/>
+                <path class="flame-flick flame-slow" d="M140 208c-8-11 2-17 5-28 4 10 11 14 8 22-1 7-9 11-13 6z" fill="#b8edff"/>
+              </g>
+              <!-- 灶具 -->
+              <rect x="65" y="210" width="136" height="27" rx="13.5" fill="#17342e"/>
+              <rect x="88" y="203" width="90" height="12" rx="6" fill="#24473f"/>
+              <circle cx="184" cy="224" r="5.5" fill="#ffc857"/>
+              <circle cx="155" cy="224" r="5.5" fill="#fff6e3" opacity=".7"/>
+              <path d="M38 238c12-11 26-11 38 0M32 247h32" stroke="#17342e" stroke-width="2.5" stroke-linecap="round" opacity=".3" fill="none"/>
+            </svg>
+          </div>
+        </a>
+
+        <a class="life-card life-magnesium" href="?r=magnesium#lab" data-goto="magnesium">
+          <div class="life-copy">
+            <div class="life-top"><span class="life-index">LIFE 05</span><span class="life-chip">烟花 · 镁</span></div>
+            <h3>烟花为什么<br>那么亮？</h3>
+            <p>镁燃烧放出耀眼的白光，烟花与照明弹里常有它的身影。强光伤眼，绝不可直视。</p>
+            <span class="life-cta">重看这个反应 <i aria-hidden="true">↗</i></span>
+          </div>
+          <div class="life-art" aria-hidden="true">
+            <svg viewBox="0 0 250 262" focusable="false">
+              <circle cx="125" cy="120" r="106" fill="rgba(255,255,255,.25)"/>
+              <g class="spark-rotate" style="transform-origin:125px 118px">
+                <g stroke-linecap="round">
+                  <path d="M125 118 L125 13" stroke="#17342e" stroke-width="3"/><path d="M125 118 L125 224" stroke="#fff8e8" stroke-width="3.5"/>
+                  <path d="M125 118 L24 118" stroke="#17342e" stroke-width="3"/><path d="M125 118 L227 118" stroke="#fff8e8" stroke-width="3.5"/>
+                  <path d="M125 118 L53 46" stroke="#ff7458" stroke-width="3.4"/><path d="M125 118 L197 191" stroke="#17342e" stroke-width="3"/>
+                  <path d="M125 118 L197 45" stroke="#fff8e8" stroke-width="3.4"/><path d="M125 118 L53 191" stroke="#ff7458" stroke-width="3.4"/>
+                  <path d="M125 118 L90 24" stroke="#17342e" stroke-width="2.4"/><path d="M125 118 L160 213" stroke="#fff8e8" stroke-width="2.6"/>
+                  <path d="M125 118 L31 84" stroke="#fff8e8" stroke-width="2.6"/><path d="M125 118 L219 153" stroke="#17342e" stroke-width="2.4"/>
+                  <path d="M125 118 L31 153" stroke="#17342e" stroke-width="2.4"/><path d="M125 118 L219 84" stroke="#fff8e8" stroke-width="2.6"/>
+                </g>
+              </g>
+              <circle cx="125" cy="118" r="50" fill="#fff9e7" opacity=".58"/>
+              <circle cx="125" cy="118" r="31" fill="#fff9e7"/>
+              <circle cx="125" cy="118" r="17" fill="#ff785d"/>
+              <g fill="#ff785d">
+                <circle cx="47" cy="32" r="4"/><circle cx="220" cy="196" r="5"/><circle cx="29" cy="205" r="3.2"/><circle cx="196" cy="23" r="3.4"/>
+              </g>
+              <path d="M125 118 L220 248" stroke="#17342e" stroke-width="13" stroke-linecap="round"/>
+              <path d="M125 118 L148 147" stroke="#9e8877" stroke-width="13" stroke-linecap="round"/>
+              <path d="M137 132 L195 218" stroke="#17342e" stroke-width="3" stroke-linecap="round" opacity=".22"/>
+              <g font-family="DM Mono, monospace" font-size="10" font-weight="500">
+                <rect x="17" y="117" width="44" height="25" rx="12.5" fill="#17342e"/>
+                <text x="39" y="133.5" text-anchor="middle" fill="#e2ff6b">2Mg</text>
+                <rect x="196" y="162" width="42" height="25" rx="12.5" fill="#fff9e9" stroke="#17342e" stroke-width="2"/>
+                <text x="217" y="178.5" text-anchor="middle" fill="#17342e">MgO</text>
+              </g>
+            </svg>
+          </div>
+        </a>
+
+        <a class="life-card life-copper" href="?r=copper#lab" data-goto="copper">
+          <div class="life-copy">
+            <div class="life-top"><span class="life-index">LIFE 06</span><span class="life-chip">炼铜 · Fe + CuSO₄</span></div>
+            <h3>铁钉怎么<br>穿上了铜衣？</h3>
+            <p>“曾青得铁则化为铜。”铁把铜离子还原成红色的铜，自己悄悄溶进溶液。</p>
+            <span class="life-cta">重看这个反应 <i aria-hidden="true">↗</i></span>
+          </div>
+          <div class="life-art" aria-hidden="true">
+            <svg viewBox="0 0 250 264" focusable="false">
+              <circle cx="168" cy="134" r="105" fill="rgba(255,255,255,.12)"/>
+              <g class="svg-bob">
+                <circle cx="47" cy="55" r="16" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="2"/>
+                <circle cx="30" cy="91" r="6" fill="rgba(255,255,255,.2)"/>
+              </g>
+              <!-- 试管玻璃背层 -->
+              <path d="M119 38h101v169q0 37-50.5 37T119 207z" fill="rgba(255,255,255,.14)" stroke="#f3f5ee" stroke-width="3.4" stroke-linejoin="round"/>
+              <path d="M132 101h75v104q0 27-37.5 27T132 205z" fill="#287a98"/>
+              <path d="M132 101h75v17c-17 9-28-8-43-3s-23 8-32 1z" fill="#64b9d2" opacity=".65"/>
+              <!-- 铁钉 -->
+              <g transform="rotate(12 172 145)">
+                <rect x="150" y="42" width="44" height="15" rx="5" fill="#e2eaf1" stroke="#0c2a36" stroke-width="3"/>
+                <rect x="164" y="54" width="16" height="137" rx="5" fill="#dce6ee" stroke="#0c2a36" stroke-width="3"/>
+                <path d="M164 186h16l-8 27z" fill="#dce6ee" stroke="#0c2a36" stroke-width="3" stroke-linejoin="round"/>
+                <!-- 铜层 -->
+                <path d="M163.5 128c7 8 14-3 17 6v55l-8.5 26-8.5-26v-53c3 1 5 1 0-8z" fill="#ff9b5e" stroke="#0c2a36" stroke-width="2.6" stroke-linejoin="round"/>
+                <circle cx="170" cy="151" r="4" fill="#ffb77d"/><circle cx="175" cy="172" r="3.3" fill="#e68049"/><circle cx="168" cy="188" r="3" fill="#ffb77d"/>
+              </g>
+              <!-- 玻璃高光与刻度 -->
+              <path d="M131 52v154" stroke="#fff" stroke-width="4.5" stroke-linecap="round" opacity=".4"/>
+              <g stroke="rgba(255,255,255,.65)" stroke-width="2.2" stroke-linecap="round">
+                <path d="M191 68h15"/><path d="M196 85h10"/><path d="M191 102h15"/><path d="M196 119h10"/>
+              </g>
+              <g>
+                <circle cx="225" cy="66" r="5.5" fill="#ffb77d" stroke="#0c2a36" stroke-width="1.6"/><circle cx="96" cy="111" r="4.5" fill="#ffb77d" stroke="#0c2a36" stroke-width="1.6"/>
+                <path d="M57 152l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#fff8e8"/>
+                <path d="M224 188l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#ffc857"/>
+              </g>
+              <g font-family="DM Mono, monospace" font-size="10" font-weight="500">
+                <rect x="28" y="138" width="47" height="25" rx="12.5" fill="#fff8e8"/>
+                <text x="51.5" y="154.5" text-anchor="middle" fill="#0c2a36">CuSO₄</text>
+                <rect x="200" y="31" width="36" height="25" rx="12.5" fill="#ff9b5e"/>
+                <text x="218" y="47.5" text-anchor="middle" fill="#0c2a36">Cu</text>
+              </g>
+            </svg>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section class="model-note container" aria-labelledby="modelTitle">
+      <div class="model-head">
+        <span class="eyebrow-simple">03 / 关于模型的诚实说明</span>
+        <h2 id="modelTitle">好看，但不假装完美。</h2>
+      </div>
+      <div class="model-grid">
+        <div class="model-item">
+          <span class="model-no">01</span>
+          <p><b>不是实拍，也不按比例。</b>原子大小、分子间距与反应时间都经过压缩和美化，方便你看清“谁变成了谁”。</p>
+        </div>
+        <div class="model-item">
+          <span class="model-no">02</span>
+          <p><b>微观图是一种模型。</b>溶液中的水合、离子的真实空间构型与反应机理做了简化，具体见每个反应的“严谨一点”。</p>
+        </div>
+        <div class="model-item">
+          <span class="model-no">03</span>
+          <p><b>屏幕里的实验不替代真实操作。</b>镁燃烧、强氧化剂与燃气实验有真实风险，请勿在家照搬；真实实验须在专业指导下进行。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand brand-footer" href="#top" title="回到页面顶部">
+        <svg class="brand-mark" viewBox="0 0 46 46" aria-hidden="true" focusable="false">
+          <rect x="1" y="1" width="44" height="44" rx="14" fill="#d7ff52"/>
+          <ellipse cx="23" cy="23" rx="17" ry="8" fill="none" stroke="#132b25" stroke-width="1.3" transform="rotate(-33 23 23)" opacity=".75"/>
+          <path d="M14.5 28 L26 15.5" stroke="#132b25" stroke-width="3.4" stroke-linecap="round"/>
+          <circle cx="13.5" cy="29" r="7.2" fill="#ff7b62"/><circle cx="29.5" cy="14.5" r="5.1" fill="#132b25"/><circle cx="32" cy="31.5" r="3.3" fill="#f7f3e8"/>
+        </svg>
+        <span class="brand-text"><strong>反应之间</strong><small>RE:ACT LAB</small></span>
+        <span class="sr-only">回到页面顶部</span>
+      </a>
+      <p class="footer-tagline">把方程式，重新看一遍。<span>ATOMS, REARRANGED.</span></p>
+      <div class="footer-actions">
+        <button type="button" data-open-journal>我的实验手账</button>
+        <button type="button" id="footerInstall">安装到手机</button>
+        <a href="#top">回到顶部 ↑</a>
+      </div>
+    </div>
+    <div class="container footer-legal">
+      <span>© 2026 RE:ACT LAB · 教学演示作品</span>
+      <span>Made with atoms, curiosity &amp; a little electricity.</span>
+    </div>
+  </footer>
+
+  <dialog class="sheet-dialog" id="journalDialog" aria-labelledby="journalTitle">
+    <div class="dialog-shell">
+      <div class="dialog-head">
+        <div>
+          <span class="eyebrow-simple">MY FIELD NOTES</span>
+          <h2 id="journalTitle">我的实验手账</h2>
+        </div>
+        <button class="icon-close" type="button" data-close-dialog="journalDialog" aria-label="关闭实验手账">
+          <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 4l12 12M16 4L4 16"/></svg>
+        </button>
+      </div>
+      <div class="journal-summary">
+        <div class="journal-ring" id="journalRing" style="--p:0%"><span><b id="journalDone">0</b><small>/ 6</small></span></div>
+        <div>
+          <h3 id="journalHeadline">第一枚微观观察印章，等你来盖。</h3>
+          <p id="journalSummaryText">完成任意一场反应，就会在这里留下一枚“已观察”印章。进度只保存在当前设备。</p>
+        </div>
+      </div>
+      <div class="journal-list" id="journalList"></div>
+      <div class="dialog-foot">
+        <button class="text-btn" id="resetProgressBtn" type="button">清空手账进度</button>
+        <div class="dialog-foot-right">
+          <button class="secondary-btn" type="button" data-close-dialog="journalDialog">继续探索</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="sheet-dialog install-dialog" id="installDialog" aria-labelledby="installTitle">
+    <div class="dialog-shell">
+      <button class="icon-close dialog-close-abs" type="button" data-close-dialog="installDialog" aria-label="关闭安装说明">
+        <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 4l12 12M16 4L4 16"/></svg>
+      </button>
+      <div class="install-hero">
+        <img src="assets/icons/icon-192.png" width="70" height="70" alt="反应之间应用图标">
+        <div>
+          <span class="eyebrow-simple">RE:ACT · PWA</span>
+          <h2 id="installTitle">把实验室装进口袋。</h2>
+        </div>
+      </div>
+      <p class="install-lead" id="installLead">安装后可以从主屏幕直接打开，断网也能做实验。</p>
+      <ul class="install-benefits">
+        <li><span>01</span><div><b>离线可用</b><p>六个反应、动画与声景都缓存在本地。</p></div></li>
+        <li><span>02</span><div><b>像 App 一样打开</b><p>独立窗口、全屏专注，没有浏览器地址栏的干扰。</p></div></li>
+        <li><span>03</span><div><b>轻到不占空间</b><p>纯前端与实时合成音效，不需要下载额外素材。</p></div></li>
+      </ul>
+      <div class="install-steps" id="installSteps" hidden></div>
+      <div class="dialog-foot install-foot">
+        <button class="text-btn" id="installLater" type="button">先随便逛逛</button>
+        <button class="primary-btn install-now" id="installNowBtn" type="button">立即安装 <span aria-hidden="true">→</span></button>
+      </div>
+      <p class="install-small" id="installSmall">能否一键安装取决于浏览器支持；无法一键安装时，会在这里显示手动添加步骤。</p>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true">
+    <span class="toast-icon" id="toastIcon" aria-hidden="true">✓</span>
+    <div class="toast-copy">
+      <b id="toastTitle"></b>
+      <p id="toastText"></p>
+    </div>
+  </div>
+  <div class="sr-only" id="srLive" aria-live="polite" aria-atomic="true"></div>
+
+  <noscript>
+    <div class="noscript">「反应之间」需要开启 JavaScript 才能播放微观动画和交互。请启用后刷新页面。</div>
+  </noscript>
+
+  <script src="js/data.js?v=1.0.0" defer></script>
+  <script src="js/audio.js?v=1.0.0" defer></script>
+  <script src="js/scene.js?v=1.0.0" defer></script>
+  <script src="js/app.js?v=1.0.0" defer></script>
+</body>
+</html>
